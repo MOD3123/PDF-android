@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_crop_pages">Orezať strany</string>
+    <string name="desc_crop_pages">Odstráni okraje zo všetkých, nepárnych alebo párnych strán</string>
+    <string name="crop_info">Orezanie skryje vonkajší okraj každej strany v prehliadačoch a pri tlači. Obsah sa zo súboru nevymaže - na trvalé odstránenie citlivého obsahu použite nástroj Začierniť.</string>
+    <string name="crop_margins_title">Okraje na odrezanie (mm)</string>
+    <string name="crop_margin_top">Hore (mm)</string>
+    <string name="crop_margin_bottom">Dole (mm)</string>
+    <string name="crop_margin_left">Vľavo (mm)</string>
+    <string name="crop_margin_right">Vpravo (mm)</string>
+    <string name="crop_pages_scope">Strany na orezanie</string>
+    <string name="crop_scope_all">Všetky strany</string>
+    <string name="crop_scope_odd">Nepárne strany</string>
+    <string name="crop_scope_even">Párne strany</string>
+    <string name="crop_progress">Orezávam… %1$d%%</string>
+    <string name="crop_done">Strany boli orezané</string>
+    <string name="crop_done_detail">Počet orezaných strán: %1$d</string>
+    <string name="crop_button">Orezať PDF</string>
+    <string name="crop_another">Orezať ďalšie PDF</string>
+    <string name="crop_error_invalid_margin">Zadajte každý okraj ako počet milimetrov (0 alebo viac).</string>
+</resources>

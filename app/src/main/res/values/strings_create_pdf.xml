@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
+    <!-- Tools list -->
+    <string name="tool_create_pdf">Create PDF</string>
+    <string name="desc_create_pdf">Convert Word, Excel, PowerPoint, emails, web pages, images, text and Markdown to PDF</string>
+    <string name="tool_blank_pdf">Create blank PDF</string>
+    <string name="desc_blank_pdf">Make an empty PDF with the page size, orientation and number of pages you choose</string>
+    <string name="op_blank_pdf">Blank PDF</string>
+
+    <!-- Create PDF -->
+    <string name="create_pdf_pick_file">Choose file</string>
+    <string name="create_pdf_supported_formats">Supported: Word (DOCX, DOC), Excel (XLSX), PowerPoint (PPTX), email (EML), web (HTML, MHTML), images (JPG, PNG, SVG, WebP, BMP, GIF), text (TXT, MD, XML, CSV, JSON, LOG)</string>
+    <string name="create_pdf_unsupported">This file type is not supported</string>
+    <string name="create_pdf_legacy_unsupported">Old binary Office formats (.xls, .ppt) are not supported. Save the file as XLSX or PPTX and try again.</string>
+    <string name="create_pdf_doc_text_only">Old .doc format: only the text is converted. Formatting and images are not preserved.</string>
+    <string name="create_pdf_too_large">The file is too large to convert</string>
+    <string name="create_pdf_empty">The file contains no text to convert</string>
+    <string name="create_pdf_mail_subject">Subject</string>
+    <string name="create_pdf_mail_from">From</string>
+    <string name="create_pdf_mail_to">To</string>
+    <string name="create_pdf_mail_cc">Cc</string>
+    <string name="create_pdf_mail_date">Date</string>
+    <string name="create_pdf_mail_attachments">Attachments</string>
+    <string name="create_pdf_mail_no_subject">(no subject)</string>
+
+    <!-- Blank PDF -->
+    <string name="blank_pdf_page_size">Page size</string>
+    <string name="blank_pdf_orientation">Orientation</string>
+    <string name="blank_pdf_portrait">Portrait</string>
+    <string name="blank_pdf_landscape">Landscape</string>
+    <string name="blank_pdf_page_count">Number of pages</string>
+    <string name="blank_pdf_page_count_hint">1 to %1$d</string>
+    <string name="blank_pdf_file_name">File name</string>
+    <string name="blank_pdf_default_name">Blank</string>
+    <string name="blank_pdf_create">Create blank PDF</string>
+    <string name="blank_pdf_creating">Creating…</string>
+    <string name="blank_pdf_done">Blank PDF created (%1$d pages)</string>
+    <string name="blank_pdf_failed">Could not create the PDF</string>
+    <string name="blank_pdf_edit">Edit</string>
+    <string name="blank_pdf_details">%1$d page(s), %2$s, %3$s</string>
+
+    <!-- PDF to Word -->
+    <string name="tool_pdf_to_word">PDF to Word</string>
+    <string name="desc_pdf_to_word">Convert a PDF into an editable Word document (DOCX)</string>
+    <string name="op_pdf_to_word">PDF to Word</string>
+    <string name="pdf_to_word_pick">Choose PDF</string>
+    <string name="pdf_to_word_mode">Conversion mode</string>
+    <string name="pdf_to_word_mode_editable">Editable text</string>
+    <string name="pdf_to_word_mode_editable_desc">Real text with fonts, colours, tables, columns and pictures. Pages without a text layer are inserted as images.</string>
+    <string name="pdf_to_word_mode_images">Page images</string>
+    <string name="pdf_to_word_mode_images_desc">Every page as a picture. Looks identical, but the text is not editable.</string>
+    <string name="pdf_to_word_convert">Convert to Word</string>
+    <string name="pdf_to_word_progress">Converting… %1$d%%</string>
+    <string name="pdf_to_word_done">Word document created (%1$d pages)</string>
+    <string name="pdf_to_word_image_pages_note">%1$d page(s) have no text layer (scanned?) and were inserted as images. Run OCR first if you need editable text.</string>
+    <string name="pdf_to_word_open">Open</string>
+    <string name="pdf_to_word_no_app">No app that can open Word documents was found. Share or save the file instead.</string>
+    <string name="pdf_to_word_encrypted">This PDF is password protected. Remove the password with the Unlock tool first.</string>
+    <string name="pdf_to_word_empty">The PDF has no pages</string>
+    <string name="pdf_to_word_too_many_pages">Too many pages to insert as images (limit: %1$d). Use Editable text mode or split the PDF.</string>
+    <string name="pdf_to_word_limits">The layout is rebuilt from the PDF content: fonts, colours, paragraphs, tables, columns and pictures. Text wrapped around pictures, drawn shapes and borders may differ, and Word replaces fonts that are not installed on the device. Use Page images when the exact look matters.</string>
+</resources>

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_edit_bookmarks">Edit bookmarks</string>
+    <string name="desc_edit_bookmarks">Add, rename, reorder and delete the table of contents of a PDF</string>
+    <string name="bookmarks_info">Bookmarks form the table of contents of a PDF. Change them here and save the result as a new file; the original stays untouched.</string>
+    <string name="bookmarks_page_count">%1$d pages</string>
+    <string name="bookmarks_title">Bookmarks (%1$d)</string>
+    <string name="bookmarks_add">Add</string>
+    <string name="bookmarks_delete_all">Delete all</string>
+    <string name="bookmarks_empty">This PDF has no bookmarks. Use Add to create the first one.</string>
+    <string name="bookmarks_untitled">(untitled)</string>
+    <string name="bookmarks_page_number">Page %1$d</string>
+    <string name="bookmarks_move_up">Move up</string>
+    <string name="bookmarks_move_down">Move down</string>
+    <string name="bookmarks_indent">Make a sub-bookmark</string>
+    <string name="bookmarks_outdent">Move one level up</string>
+    <string name="bookmarks_edit">Edit</string>
+    <string name="bookmarks_delete">Delete</string>
+    <string name="bookmarks_add_title">Add bookmark</string>
+    <string name="bookmarks_edit_title">Edit bookmark</string>
+    <string name="bookmarks_field_title">Title</string>
+    <string name="bookmarks_field_page">Page</string>
+    <string name="bookmarks_field_page_range">1 to %1$d</string>
+    <string name="bookmarks_ok">OK</string>
+    <string name="bookmarks_delete_title">Delete bookmark?</string>
+    <string name="bookmarks_delete_message">This bookmark will be removed.</string>
+    <string name="bookmarks_delete_with_children_message">This bookmark and all of its sub-bookmarks will be removed.</string>
+    <string name="bookmarks_delete_all_message">All bookmarks will be removed from the saved file.</string>
+    <string name="bookmarks_save">Save PDF with bookmarks</string>
+    <string name="bookmarks_saving">Saving…</string>
+    <string name="bookmarks_saved">Bookmarks saved</string>
+    <string name="bookmarks_saved_count">The new file has %1$d bookmarks.</string>
+    <string name="bookmarks_start_over">Start over</string>
+</resources>

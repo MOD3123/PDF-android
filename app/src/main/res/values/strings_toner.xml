@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_save_toner">Save toner</string>
+    <string name="desc_save_toner">Convert to grayscale or black and white to save ink when printing</string>
+    <string name="toner_info">Converts every page to grayscale or black and white so it uses less toner or ink when printed. The text becomes part of the page image, so it can no longer be selected or searched.</string>
+    <string name="toner_mode_title">Mode</string>
+    <string name="toner_mode_grayscale">Grayscale</string>
+    <string name="toner_mode_grayscale_desc">Keeps shades of gray, best for documents with photos</string>
+    <string name="toner_mode_bw">Black and white</string>
+    <string name="toner_mode_bw_desc">Pure black on white, smallest file, best for text</string>
+    <string name="toner_quality_title">Quality</string>
+    <string name="toner_dpi_value">%1$d DPI</string>
+    <string name="toner_quality_hint">A higher DPI is sharper but makes the file larger.</string>
+    <string name="toner_lighten">Lighten (saves more toner)</string>
+    <string name="toner_lighten_desc">Fades dark areas and backgrounds</string>
+    <string name="toner_progress">Converting… %1$d%%</string>
+    <string name="toner_done">Converted successfully</string>
+    <string name="toner_pages_converted">%1$d pages converted</string>
+    <string name="toner_size_compare">Size: %1$s → %2$s</string>
+    <string name="toner_button_convert">Convert</string>
+    <string name="toner_another">Convert another PDF</string>
+</resources>

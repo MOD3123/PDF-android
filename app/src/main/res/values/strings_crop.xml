@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_crop_pages">Crop Pages</string>
+    <string name="desc_crop_pages">Trim margins off all, odd or even pages</string>
+    <string name="crop_info">Cropping hides the outer edge of each page in viewers and when printing. The content is not deleted from the file - use the Redact tool to remove sensitive content permanently.</string>
+    <string name="crop_margins_title">Margins to cut off (mm)</string>
+    <string name="crop_margin_top">Top (mm)</string>
+    <string name="crop_margin_bottom">Bottom (mm)</string>
+    <string name="crop_margin_left">Left (mm)</string>
+    <string name="crop_margin_right">Right (mm)</string>
+    <string name="crop_pages_scope">Pages to crop</string>
+    <string name="crop_scope_all">All pages</string>
+    <string name="crop_scope_odd">Odd pages</string>
+    <string name="crop_scope_even">Even pages</string>
+    <string name="crop_progress">Cropping… %1$d%%</string>
+    <string name="crop_done">Pages cropped</string>
+    <string name="crop_done_detail">Cropped pages: %1$d</string>
+    <string name="crop_button">Crop PDF</string>
+    <string name="crop_another">Crop another PDF</string>
+    <string name="crop_error_invalid_margin">Enter every margin as a number of millimetres (0 or more).</string>
+</resources>

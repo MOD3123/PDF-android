@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Tools list -->
+    <string name="tool_create_pdf">Vytvoriť PDF</string>
+    <string name="desc_create_pdf">Premeňte Word, Excel, PowerPoint, e-maily, webové stránky, obrázky, text a Markdown na PDF</string>
+    <string name="tool_blank_pdf">Vytvoriť prázdny PDF</string>
+    <string name="desc_blank_pdf">Vytvorte prázdny PDF s vybranou veľkosťou strany, orientáciou a počtom strán</string>
+    <string name="op_blank_pdf">Prázdny PDF</string>
+
+    <!-- Create PDF -->
+    <string name="create_pdf_pick_file">Vybrať súbor</string>
+    <string name="create_pdf_supported_formats">Podporované: Word (DOCX, DOC), Excel (XLSX), PowerPoint (PPTX), e-mail (EML), web (HTML, MHTML), obrázky (JPG, PNG, SVG, WebP, BMP, GIF), text (TXT, MD, XML, CSV, JSON, LOG)</string>
+    <string name="create_pdf_unsupported">Tento typ súboru nie je podporovaný</string>
+    <string name="create_pdf_legacy_unsupported">Staré binárne formáty Office (.xls, .ppt) nie sú podporované. Uložte súbor ako XLSX alebo PPTX a skúste to znova.</string>
+    <string name="create_pdf_doc_text_only">Starý formát .doc: prevedie sa len text. Formátovanie a obrázky sa nezachovajú.</string>
+    <string name="create_pdf_too_large">Súbor je príliš veľký na konverziu</string>
+    <string name="create_pdf_empty">Súbor neobsahuje žiadny text na konverziu</string>
+    <string name="create_pdf_mail_subject">Predmet</string>
+    <string name="create_pdf_mail_from">Od</string>
+    <string name="create_pdf_mail_to">Komu</string>
+    <string name="create_pdf_mail_cc">Kópia</string>
+    <string name="create_pdf_mail_date">Dátum</string>
+    <string name="create_pdf_mail_attachments">Prílohy</string>
+    <string name="create_pdf_mail_no_subject">(bez predmetu)</string>
+
+    <!-- Blank PDF -->
+    <string name="blank_pdf_page_size">Veľkosť strany</string>
+    <string name="blank_pdf_orientation">Orientácia</string>
+    <string name="blank_pdf_portrait">Na výšku</string>
+    <string name="blank_pdf_landscape">Na šírku</string>
+    <string name="blank_pdf_page_count">Počet strán</string>
+    <string name="blank_pdf_page_count_hint">1 až %1$d</string>
+    <string name="blank_pdf_file_name">Názov súboru</string>
+    <string name="blank_pdf_default_name">Prázdny</string>
+    <string name="blank_pdf_create">Vytvoriť prázdny PDF</string>
+    <string name="blank_pdf_creating">Vytvára sa…</string>
+    <string name="blank_pdf_done">Prázdny PDF bol vytvorený (strán: %1$d)</string>
+    <string name="blank_pdf_failed">PDF sa nepodarilo vytvoriť</string>
+    <string name="blank_pdf_edit">Upraviť</string>
+    <string name="blank_pdf_details">Strán: %1$d, %2$s, %3$s</string>
+
+    <!-- PDF to Word -->
+    <string name="tool_pdf_to_word">PDF na Word</string>
+    <string name="desc_pdf_to_word">Previesť PDF na upraviteľný dokument Word (DOCX)</string>
+    <string name="op_pdf_to_word">PDF na Word</string>
+    <string name="pdf_to_word_pick">Vybrať PDF</string>
+    <string name="pdf_to_word_mode">Režim konverzie</string>
+    <string name="pdf_to_word_mode_editable">Upraviteľný text</string>
+    <string name="pdf_to_word_mode_editable_desc">Skutočný text s písmami, farbami, tabuľkami, stĺpcami a obrázkami. Strany bez textovej vrstvy sa vložia ako obrázky.</string>
+    <string name="pdf_to_word_mode_images">Strany ako obrázky</string>
+    <string name="pdf_to_word_mode_images_desc">Každá strana ako obrázok. Vyzerá rovnako, ale text sa nedá upravovať.</string>
+    <string name="pdf_to_word_convert">Previesť na Word</string>
+    <string name="pdf_to_word_progress">Prevádza sa… %1$d%%</string>
+    <string name="pdf_to_word_done">Dokument Word bol vytvorený (strán: %1$d)</string>
+    <string name="pdf_to_word_image_pages_note">Strany bez textovej vrstvy (skenované?): %1$d. Vložili sa ako obrázky. Ak potrebujete upraviteľný text, najprv spustite OCR.</string>
+    <string name="pdf_to_word_open">Otvoriť</string>
+    <string name="pdf_to_word_no_app">Nenašla sa aplikácia na otvorenie dokumentov Word. Súbor zdieľajte alebo uložte.</string>
+    <string name="pdf_to_word_encrypted">Toto PDF je chránené heslom. Najprv heslo odstráňte nástrojom Odomknúť.</string>
+    <string name="pdf_to_word_empty">PDF nemá žiadne strany</string>
+    <string name="pdf_to_word_too_many_pages">Príliš veľa strán na vloženie ako obrázky (limit: %1$d). Použite režim Upraviteľný text alebo PDF rozdeľte.</string>
+    <string name="pdf_to_word_limits">Rozloženie sa znovu vytvára z obsahu PDF: písma, farby, odseky, tabuľky, stĺpce a obrázky. Text obtekajúci obrázky, nakreslené tvary a orámovanie sa môžu líšiť a Word nahradí písma, ktoré nie sú v zariadení nainštalované. Ak záleží na presnom vzhľade, použite Strany ako obrázky.</string>
+</resources>

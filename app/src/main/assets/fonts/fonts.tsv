@@ -1,0 +1,105 @@
+# key	label	category	asset dir (files are <dir>/<key>-<Style>.ttf)
+LiberationSans	Liberation Sans (Arial)	sans	fonts
+LiberationSerif	Liberation Serif (Times New Roman)	serif	fonts
+LiberationMono	Liberation Mono (Courier New)	mono	fonts
+Carlito	Carlito (Calibri)	sans	docx_viewer/fonts
+Roboto	Roboto	sans	fonts
+OpenSans	Open Sans	sans	fonts
+Lato	Lato	sans	fonts
+Montserrat	Montserrat	sans	fonts
+SourceSans3	Source Sans 3	sans	fonts
+NotoSans	Noto Sans	sans	fonts
+PTSans	PT Sans	sans	fonts
+Ubuntu	Ubuntu	sans	fonts
+FiraSans	Fira Sans	sans	fonts
+Raleway	Raleway	sans	fonts
+Nunito	Nunito	sans	fonts
+WorkSans	Work Sans	sans	fonts
+Poppins	Poppins	sans	fonts
+Inter	Inter	sans	fonts
+IBMPlexSans	IBM Plex Sans	sans	fonts
+Cabin	Cabin	sans	fonts
+Oswald	Oswald	sans	fonts
+JosefinSans	Josefin Sans	sans	fonts
+DMSans	DM Sans	sans	fonts
+Barlow	Barlow	sans	fonts
+Karla	Karla	sans	fonts
+Rubik	Rubik	sans	fonts
+Quicksand	Quicksand	sans	fonts
+ComicNeue	Comic Neue	sans	fonts
+Merriweather	Merriweather	serif	fonts
+PlayfairDisplay	Playfair Display	serif	fonts
+Lora	Lora	serif	fonts
+PTSerif	PT Serif	serif	fonts
+SourceSerif4	Source Serif 4	serif	fonts
+NotoSerif	Noto Serif	serif	fonts
+CrimsonPro	Crimson Pro	serif	fonts
+EBGaramond	EB Garamond	serif	fonts
+LibreBaskerville	Libre Baskerville	serif	fonts
+CormorantGaramond	Cormorant Garamond	serif	fonts
+Bitter	Bitter	serif	fonts
+RobotoSlab	Roboto Slab	serif	fonts
+IBMPlexSerif	IBM Plex Serif	serif	fonts
+Vollkorn	Vollkorn	serif	fonts
+Alegreya	Alegreya	serif	fonts
+RobotoMono	Roboto Mono	mono	fonts
+SourceCodePro	Source Code Pro	mono	fonts
+FiraCode	Fira Code	mono	fonts
+JetBrainsMono	JetBrains Mono	mono	fonts
+IBMPlexMono	IBM Plex Mono	mono	fonts
+UbuntuMono	Ubuntu Mono	mono	fonts
+CourierPrime	Courier Prime	mono	fonts
+BebasNeue	Bebas Neue	display	fonts
+Anton	Anton	display	fonts
+Pacifico	Pacifico	display	fonts
+DancingScript	Dancing Script	display	fonts
+Caveat	Caveat	display	fonts
+Lobster	Lobster	display	fonts
+Comfortaa	Comfortaa	display	fonts
+Spectral	Spectral	serif	fonts
+CrimsonText	Crimson Text	serif	fonts
+Cardo	Cardo	serif	fonts
+Caladea	Caladea (Cambria)	serif	fonts
+Gelasio	Gelasio (Georgia)	serif	fonts
+P052	P052 (Palatino)	serif	fonts
+C059	C059 (Century Schoolbook)	serif	fonts
+URWBookman	URW Bookman	serif	fonts
+LatinModernRoman	Latin Modern Roman (New CM)	serif	fonts
+URWGothic	URW Gothic (Avant Garde)	sans	fonts
+FiraMono	Fira Mono	mono	fonts
+Z003	Z003 (Zapf Chancery)	display	fonts
+Cousine	Cousine (Courier New)	mono	fonts
+SpaceMono	Space Mono	mono	fonts
+AnonymousPro	Anonymous Pro	mono	fonts
+CutiveMono	Cutive Mono	mono	fonts
+DMMono	DM Mono	mono	fonts
+TitilliumWeb	Titillium Web	sans	fonts
+Hind	Hind	sans	fonts
+FiraSansCondensed	Fira Sans Condensed	sans	fonts
+ZillaSlab	Zilla Slab	serif	fonts
+GentiumBookPlus	Gentium Book Plus	serif	fonts
+GentiumPlus	Gentium Plus	serif	fonts
+CharisSIL	Charis SIL	serif	fonts
+NoticiaText	Noticia Text	serif	fonts
+AmaticSC	Amatic SC	display	fonts
+Courgette	Courgette	display	fonts
+GreatVibes	Great Vibes	display	fonts
+KaushanScript	Kaushan Script	display	fonts
+Bangers	Bangers	display	fonts
+IndieFlower	Indie Flower	display	fonts
+Righteous	Righteous	display	fonts
+AbrilFatface	Abril Fatface	display	fonts
+LibreFranklin	Libre Franklin	sans	fonts
+Archivo	Archivo	sans	fonts
+Overpass	Overpass	sans	fonts
+Asap	Asap	sans	fonts
+Signika	Signika	sans	fonts
+NotoSansMono	Noto Sans Mono	mono	fonts
+Inconsolata	Inconsolata	mono	fonts
+OverpassMono	Overpass Mono	mono	fonts
+RedHatMono	Red Hat Mono	mono	fonts
+LibreCaslonText	Libre Caslon Text	serif	fonts
+Domine	Domine	serif	fonts
+LibreBodoni	Libre Bodoni	serif	fonts
+NotoSerifDisplay	Noto Serif Display	serif	fonts
+Merienda	Merienda	display	fonts

@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_edit_bookmarks">Upraviť záložky</string>
+    <string name="desc_edit_bookmarks">Pridať, premenovať, zoradiť a zmazať obsah PDF</string>
+    <string name="bookmarks_info">Záložky tvoria obsah PDF. Upravte ich tu a výsledok uložte ako nový súbor; pôvodný zostane nezmenený.</string>
+    <string name="bookmarks_page_count">Počet strán: %1$d</string>
+    <string name="bookmarks_title">Záložky (%1$d)</string>
+    <string name="bookmarks_add">Pridať</string>
+    <string name="bookmarks_delete_all">Zmazať všetky</string>
+    <string name="bookmarks_empty">PDF nemá žiadne záložky. Prvú vytvoríte tlačidlom Pridať.</string>
+    <string name="bookmarks_untitled">(bez názvu)</string>
+    <string name="bookmarks_page_number">Strana %1$d</string>
+    <string name="bookmarks_move_up">Posunúť hore</string>
+    <string name="bookmarks_move_down">Posunúť dole</string>
+    <string name="bookmarks_indent">Urobiť podzáložku</string>
+    <string name="bookmarks_outdent">Posunúť o úroveň vyššie</string>
+    <string name="bookmarks_edit">Upraviť</string>
+    <string name="bookmarks_delete">Zmazať</string>
+    <string name="bookmarks_add_title">Pridať záložku</string>
+    <string name="bookmarks_edit_title">Upraviť záložku</string>
+    <string name="bookmarks_field_title">Názov</string>
+    <string name="bookmarks_field_page">Strana</string>
+    <string name="bookmarks_field_page_range">1 až %1$d</string>
+    <string name="bookmarks_ok">OK</string>
+    <string name="bookmarks_delete_title">Zmazať záložku?</string>
+    <string name="bookmarks_delete_message">Táto záložka sa odstráni.</string>
+    <string name="bookmarks_delete_with_children_message">Táto záložka a všetky jej podzáložky sa odstránia.</string>
+    <string name="bookmarks_delete_all_message">Všetky záložky sa z uloženého súboru odstránia.</string>
+    <string name="bookmarks_save">Uložiť PDF so záložkami</string>
+    <string name="bookmarks_saving">Ukladá sa…</string>
+    <string name="bookmarks_saved">Záložky boli uložené</string>
+    <string name="bookmarks_saved_count">Nový súbor má záložiek: %1$d.</string>
+    <string name="bookmarks_start_over">Začať odznova</string>
+</resources>

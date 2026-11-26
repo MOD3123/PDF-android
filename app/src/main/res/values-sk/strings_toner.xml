@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="tool_save_toner">Šetriť toner</string>
+    <string name="desc_save_toner">Prevod na odtiene sivej alebo čiernobielu tlač na úsporu tonera</string>
+    <string name="toner_info">Prevedie každú stranu na odtiene sivej alebo čiernobielu, aby sa pri tlači spotrebovalo menej tonera alebo atramentu. Text sa stane súčasťou obrázka strany, takže sa už nedá vyberať ani vyhľadávať.</string>
+    <string name="toner_mode_title">Režim</string>
+    <string name="toner_mode_grayscale">Odtiene sivej</string>
+    <string name="toner_mode_grayscale_desc">Zachová odtiene sivej, vhodné pre dokumenty s fotografiami</string>
+    <string name="toner_mode_bw">Čiernobiele</string>
+    <string name="toner_mode_bw_desc">Čisto čierna na bielej, najmenší súbor, vhodné pre text</string>
+    <string name="toner_quality_title">Kvalita</string>
+    <string name="toner_dpi_value">%1$d DPI</string>
+    <string name="toner_quality_hint">Vyššie DPI je ostrejšie, ale súbor je väčší.</string>
+    <string name="toner_lighten">Zosvetliť (viac šetrí toner)</string>
+    <string name="toner_lighten_desc">Zoslabí tmavé plochy a pozadie</string>
+    <string name="toner_progress">Prevádzam… %1$d%%</string>
+    <string name="toner_done">Úspešne prevedené</string>
+    <string name="toner_pages_converted">Prevedených strán: %1$d</string>
+    <string name="toner_size_compare">Veľkosť: %1$s → %2$s</string>
+    <string name="toner_button_convert">Previesť</string>
+    <string name="toner_another">Previesť ďalšie PDF</string>
+</resources>

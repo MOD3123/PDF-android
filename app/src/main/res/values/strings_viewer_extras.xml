@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="pdf_outline">Table of contents</string>
+    <string name="pdf_outline_empty">This PDF has no table of contents or bookmarks.</string>
+    <string name="pdf_color_mode">Reading colors: %1$s</string>
+    <string name="pdf_color_mode_normal">Normal</string>
+    <string name="pdf_color_mode_night">Night</string>
+    <string name="pdf_color_mode_sepia">Sepia</string>
+    <string name="pdf_keep_screen_on">Keep screen on</string>
+    <string name="pdf_page_by_page">Snap to pages</string>
+    <string name="pdf_search_results_title">Search results (%1$d)</string>
+    <string name="pdf_search_result_item">Page %1$d · match %2$d</string>
+    <string name="cd_search_results_list">Show list of results</string>
+</resources>

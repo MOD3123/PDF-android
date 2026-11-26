@@ -1,0 +1,6 @@
+Latin Modern Roman (New Computer Modern, files LatinModernRoman-*.ttf)
+(Copyleft) 2019-2026 Antonis Tsolomitis.
+Released under the GNU GPL version 3 or later with the Font Exception,
+see https://www.gnu.org/licenses/gpl-faq.html#FontException
+Embedding the font in a document does not subject that document to the GPL.
+
