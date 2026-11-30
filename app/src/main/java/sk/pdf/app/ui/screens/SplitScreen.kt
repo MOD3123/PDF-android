@@ -72,7 +72,7 @@ fun SplitScreen(
     val organizer = remember { PdfOrganizer() }
 
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var pageCount by remember { mutableStateOf(0) }
     var selectedMode by remember { mutableStateOf(SplitMode.EXTRACT_RANGE) }
     var startPage by remember { mutableStateOf("1") }

@@ -48,7 +48,7 @@ fun OrganizeScreen(
     val organizer = remember { PdfOrganizer() }
 
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var pageCount by remember { mutableStateOf(0) }
     var selectedPages by remember { mutableStateOf(setOf<Int>()) }
     var isRemoveMode by remember { mutableStateOf(true) } // true = remove, false = keep/reorder

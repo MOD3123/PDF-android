@@ -71,27 +71,13 @@ class SignPdfViewModel : ViewModel() {
         _state.value = _state.value.copy(sourceUri = uri, sourceName = name)
     }
 
-    fun addPathPoint(x: Float, y: Float) {
-        val currentPath = _state.value.currentPath.toMutableList()
-        currentPath.add(SignaturePoint(x, y))
-        _state.value = _state.value.copy(currentPath = currentPath)
-    }
-
-    fun finishCurrentPath() {
-        if (_state.value.currentPath.isNotEmpty()) {
-            val currentPaths = _state.value.signaturePaths.toMutableList()
-            currentPaths.add(SignaturePath(_state.value.currentPath))
-            _state.value = _state.value.copy(
-                signaturePaths = currentPaths,
-                currentPath = emptyList()
-            )
-        }
-    }
-
-    fun clearSignature() {
-        _state.value = _state.value.copy(
-            signaturePaths = emptyList(),
-            currentPath = emptyList()
+    /** Pick a signature from My signatures; the box keeps its width and takes the signature's shape. */
+    fun selectSignature(sig: sk.pdf.app.domain.signature.StoredSignature?) {
+        val cur = _state.value
+        _state.value = cur.copy(
+            signature = sig,
+            signatureHeight = if (sig != null && sig.width > 0f) cur.signatureWidth * sig.height / sig.width
+            else cur.signatureHeight
         )
     }
 
@@ -135,19 +121,13 @@ class SignPdfViewModel : ViewModel() {
         val currentState = _state.value
         val sourceUri = currentState.sourceUri ?: return
 
-        if (currentState.signaturePaths.isEmpty()) return
+        val signature = currentState.signature ?: return
 
         if (_state.value.isProcessing) return
         viewModelScope.launch {
             _state.value = _state.value.copy(isProcessing = true, progress = 0, error = null)
 
             val signer = PdfSigner(context)
-
-            val signatureData = SignatureData(
-                paths = currentState.signaturePaths,
-                strokeWidth = 3f,
-                strokeColor = Color.BLACK
-            )
 
             val placement = SignaturePlacement(
                 pageIndex = currentState.pageIndex,
@@ -163,10 +143,10 @@ class SignPdfViewModel : ViewModel() {
                 name = currentState.signerName
             )
 
-            val result = signer.addSignature(
+            val result = signer.addStoredSignature(
                 inputUri = sourceUri,
                 outputUri = outputUri,
-                signatureData = signatureData,
+                signature = signature,
                 placement = placement,
                 extras = extras,
                 progressCallback = { progress ->
@@ -191,8 +171,7 @@ class SignPdfViewModel : ViewModel() {
 data class SignPdfUiState(
     val sourceUri: Uri? = null,
     val sourceName: String = "",
-    val signaturePaths: List<SignaturePath> = emptyList(),
-    val currentPath: List<SignaturePoint> = emptyList(),
+    val signature: sk.pdf.app.domain.signature.StoredSignature? = null,
     val pageIndex: Int = 0,
     val signatureX: Float = 50f,
     val signatureY: Float = 50f,
@@ -329,6 +308,31 @@ fun SignPdfScreen(
     var dragStart by remember { mutableStateOf<Offset?>(null) }
     var dragEnd by remember { mutableStateOf<Offset?>(null) }
     val latestPagePreview by rememberUpdatedState(pagePreview)
+    var signatures by remember { mutableStateOf<List<sk.pdf.app.domain.signature.StoredSignature>?>(null) }
+    var sigRefresh by remember { mutableStateOf(0) }
+    var showSignatures by remember { mutableStateOf(false) }
+    val signatureImage = remember(state.signature?.id) {
+        state.signature?.let {
+            sk.pdf.app.domain.signature.SignatureStore.toBitmap(it, 600, null).asImageBitmap()
+        }
+    }
+
+    LaunchedEffect(sigRefresh) {
+        val list = withContext(Dispatchers.IO) { sk.pdf.app.domain.signature.SignatureStore.list(context) }
+        signatures = list
+        val cur = viewModel.state.value.signature
+        if (cur == null || list.none { it.id == cur.id }) viewModel.selectSignature(list.firstOrNull())
+    }
+    if (showSignatures) {
+        SignaturesOverlay(onClose = { showSignatures = false; sigRefresh++ })
+    }
+
+    LaunchedEffect(Unit) {
+        sk.pdf.app.util.PendingToolInput.take()?.let { (pUri, pName) ->
+            val name = pName ?: context.getString(R.string.selected_pdf)
+            viewModel.setSourcePdf(pUri, name)
+        }
+    }
 
     val pdfPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
@@ -455,7 +459,7 @@ fun SignPdfScreen(
                 }
             }
 
-            // Signature Pad
+            // Choose a signature from My signatures (drawing happens only there)
             Card(
                 modifier = Modifier.fillMaxWidth(),
                 shape = MaterialTheme.shapes.largeIncreased,
@@ -473,101 +477,71 @@ fun SignPdfScreen(
                         verticalAlignment = Alignment.CenterVertically
                     ) {
                         Text(
-                            text = stringResource(R.string.draw_your_signature),
+                            text = stringResource(R.string.sig_choose_title),
                             style = MaterialTheme.typography.titleMediumEmphasized,
                         )
                         TextButton(
-                            onClick = { viewModel.clearSignature() },
+                            onClick = { showSignatures = true },
                             shapes = ButtonDefaults.shapes()
                         ) {
-                            Icon(Icons.Default.Clear, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                            Icon(Icons.Default.Draw, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
                             Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
-                            Text(stringResource(R.string.action_clear))
+                            Text(stringResource(R.string.sig_manage))
                         }
                     }
 
-                    // Signature Canvas
-                    Box(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(200.dp)
-                            .clip(MaterialTheme.shapes.large)
-                            .background(androidx.compose.ui.graphics.Color.White)
-                            .border(
-                                1.dp,
-                                MaterialTheme.colorScheme.outline,
-                                MaterialTheme.shapes.large
+                    val list = signatures
+                    when {
+                        list == null -> Box(Modifier.fillMaxWidth().height(80.dp), contentAlignment = Alignment.Center) {
+                            androidx.compose.material3.LoadingIndicator()
+                        }
+                        list.isEmpty() -> Column(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalAlignment = Alignment.CenterHorizontally,
+                            verticalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            Text(
+                                stringResource(R.string.sig_pick_empty_text),
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
                             )
-                            .pointerInput(Unit) {
-                                detectDragGestures(
-                                    onDragStart = { offset ->
-                                        viewModel.addPathPoint(offset.x, offset.y)
-                                    },
-                                    onDrag = { change, _ ->
-                                        viewModel.addPathPoint(change.position.x, change.position.y)
-                                    },
-                                    onDragEnd = {
-                                        viewModel.finishCurrentPath()
-                                    }
-                                )
-                            }
-                    ) {
-                        Canvas(modifier = Modifier.fillMaxSize()) {
-                            // Draw completed paths
-                            for (signaturePath in state.signaturePaths) {
-                                if (signaturePath.points.size > 1) {
-                                    val path = Path()
-                                    val firstPoint = signaturePath.points.first()
-                                    path.moveTo(firstPoint.x, firstPoint.y)
-
-                                    for (i in 1 until signaturePath.points.size) {
-                                        val point = signaturePath.points[i]
-                                        path.lineTo(point.x, point.y)
-                                    }
-
-                                    drawPath(
-                                        path = path,
-                                        color = androidx.compose.ui.graphics.Color.Black,
-                                        style = Stroke(
-                                            width = 3f,
-                                            cap = StrokeCap.Round,
-                                            join = StrokeJoin.Round
-                                        )
-                                    )
-                                }
-                            }
-
-                            // Draw current path
-                            if (state.currentPath.size > 1) {
-                                val path = Path()
-                                val firstPoint = state.currentPath.first()
-                                path.moveTo(firstPoint.x, firstPoint.y)
-
-                                for (i in 1 until state.currentPath.size) {
-                                    val point = state.currentPath[i]
-                                    path.lineTo(point.x, point.y)
-                                }
-
-                                drawPath(
-                                    path = path,
-                                    color = androidx.compose.ui.graphics.Color.Black,
-                                    style = Stroke(
-                                        width = 3f,
-                                        cap = StrokeCap.Round,
-                                        join = StrokeJoin.Round
-                                    )
-                                )
+                            FilledTonalButton(
+                                onClick = { showSignatures = true },
+                                shapes = ButtonDefaults.shapes()
+                            ) {
+                                Icon(Icons.Default.Add, contentDescription = null, modifier = Modifier.size(ButtonDefaults.IconSize))
+                                Spacer(modifier = Modifier.width(ButtonDefaults.IconSpacing))
+                                Text(stringResource(R.string.signature_new))
                             }
                         }
-
-                        // Placeholder text
-                        if (state.signaturePaths.isEmpty() && state.currentPath.isEmpty()) {
-                            Text(
-                                text = stringResource(R.string.element_editor_signature_hint),
-                                modifier = Modifier.align(Alignment.Center),
-                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.5f),
-                                style = MaterialTheme.typography.bodyLarge
-                            )
+                        else -> androidx.compose.foundation.lazy.LazyRow(
+                            horizontalArrangement = Arrangement.spacedBy(10.dp)
+                        ) {
+                            items(list.size) { i ->
+                                val sig = list[i]
+                                val selected = state.signature?.id == sig.id
+                                androidx.compose.material3.Surface(
+                                    onClick = { viewModel.selectSignature(sig) },
+                                    shape = MaterialTheme.shapes.largeIncreased,
+                                    color = if (selected) MaterialTheme.colorScheme.secondaryContainer
+                                    else MaterialTheme.colorScheme.surfaceContainerHighest,
+                                    border = if (selected) androidx.compose.foundation.BorderStroke(2.dp, MaterialTheme.colorScheme.primary) else null
+                                ) {
+                                    Column(Modifier.padding(8.dp), horizontalAlignment = Alignment.CenterHorizontally) {
+                                        Box {
+                                            sk.pdf.app.ui.components.SignatureThumbnail(sig, Modifier.width(150.dp).height(70.dp))
+                                            if (selected) {
+                                                Icon(
+                                                    Icons.Default.CheckCircle, null,
+                                                    tint = MaterialTheme.colorScheme.primary,
+                                                    modifier = Modifier.align(Alignment.TopEnd).padding(4.dp).size(22.dp)
+                                                )
+                                            }
+                                        }
+                                        Text(sig.name, style = MaterialTheme.typography.labelMedium, maxLines = 1, modifier = Modifier.padding(top = 4.dp))
+                                    }
+                                }
+                            }
                         }
                     }
                 }
@@ -693,7 +667,10 @@ fun SignPdfScreen(
                                                             if (rectWidth > 0f && rectHeight > 0f) {
                                                                 val pdfX = (left / size.width.toFloat()) * preview.pageWidth
                                                                 val pdfWidth = (rectWidth / size.width.toFloat()) * preview.pageWidth
-                                                                val pdfHeight = (rectHeight / size.height.toFloat()) * preview.pageHeight
+                                                                val pdfHeight = state.signature
+                                                                    ?.takeIf { it.width > 0f }
+                                                                    ?.let { pdfWidth * it.height / it.width }
+                                                                    ?: ((rectHeight / size.height.toFloat()) * preview.pageHeight)
                                                                 val pdfY = preview.pageHeight - ((bottom / size.height.toFloat()) * preview.pageHeight)
 
                                                                 viewModel.setSignaturePlacement(pdfX, pdfY, pdfWidth, pdfHeight)
@@ -732,6 +709,16 @@ fun SignPdfScreen(
                                                 topLeft = Offset(rect.left, rect.top),
                                                 size = Size(rect.width, rect.height)
                                             )
+                                            signatureImage?.let { img ->
+                                                drawImage(
+                                                    image = img,
+                                                    dstOffset = androidx.compose.ui.unit.IntOffset(rect.left.toInt(), rect.top.toInt()),
+                                                    dstSize = androidx.compose.ui.unit.IntSize(
+                                                        rect.width.toInt().coerceAtLeast(1),
+                                                        rect.height.toInt().coerceAtLeast(1)
+                                                    )
+                                                )
+                                            }
                                             drawRect(
                                                 color = selectionColor,
                                                 topLeft = Offset(rect.left, rect.top),
@@ -946,7 +933,7 @@ fun SignPdfScreen(
                     .fillMaxWidth()
                     .heightIn(min = signHeight),
                 enabled = state.sourceUri != null &&
-                        state.signaturePaths.isNotEmpty() &&
+                        state.signature != null &&
                         !state.isProcessing,
                 shapes = ButtonDefaults.shapes(),
                 contentPadding = ButtonDefaults.contentPaddingFor(signHeight)

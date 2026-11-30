@@ -72,7 +72,7 @@ fun ReorderScreen(
     val organizer = remember { PdfOrganizer() }
 
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var pages by remember { mutableStateOf<List<ReorderablePage>>(emptyList()) }
     var isLoadingThumbnails by remember { mutableStateOf(false) }
     var isProcessing by remember { mutableStateOf(false) }

@@ -68,7 +68,7 @@ fun EncryptScreen(
     val scope = rememberCoroutineScope()
     val securityManager = remember { PdfSecurityManager() }
 
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var strength by rememberSaveable { mutableStateOf(AesStrength.AES_256) }
     var key by rememberSaveable { mutableStateOf(AesKeyGenerator.generate(AesStrength.AES_256)) }
     var useCustomLocation by remember { mutableStateOf(false) }

@@ -6,6 +6,7 @@ package sk.pdf.app.ui.screens
 import android.content.Context
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -204,6 +205,57 @@ fun SearchResultsSheet(
                     )
                 }
                 HorizontalDivider()
+            }
+        }
+    }
+}
+
+
+/** All tools that can start with the open PDF already loaded ("Open in tool"). */
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun OpenInToolSheet(
+    onSelect: (toolId: String) -> Unit,
+    onDismiss: () -> Unit
+) {
+    val order = sk.pdf.app.util.PendingToolInput.SUPPORTED_IDS
+    val tools = getAllTools().filter { it.id in order }.sortedBy { order.indexOf(it.id) }
+    ModalBottomSheet(
+        onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = true)
+    ) {
+        Text(
+            text = stringResource(R.string.pdf_open_in_tool),
+            style = MaterialTheme.typography.titleLarge,
+            fontWeight = FontWeight.SemiBold,
+            modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp)
+        )
+        LazyColumn(modifier = Modifier.navigationBarsPadding()) {
+            itemsIndexed(tools) { _, tool ->
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable { onSelect(tool.id) }
+                        .padding(horizontal = 24.dp, vertical = 14.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    androidx.compose.material3.Icon(
+                        tool.icon,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary
+                    )
+                    androidx.compose.foundation.layout.Spacer(Modifier.padding(start = 16.dp))
+                    Column(modifier = Modifier.weight(1f)) {
+                        Text(tool.getTitle(), style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            tool.getDescription(),
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
+                        )
+                    }
+                }
             }
         }
     }

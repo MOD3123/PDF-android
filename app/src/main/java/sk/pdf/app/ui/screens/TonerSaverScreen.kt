@@ -50,6 +50,7 @@ import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.rememberCoroutineScope
@@ -183,6 +184,17 @@ fun TonerSaverScreen(
     val context = LocalContext.current
     val state by viewModel.state.collectAsState()
     val scope = rememberCoroutineScope()
+
+    LaunchedEffect(Unit) {
+        sk.pdf.app.util.PendingToolInput.take()?.let { (pUri, _) ->
+            val info = FileManager.getFileInfo(context, pUri)
+            viewModel.setSource(
+                uri = pUri,
+                name = info?.name ?: context.getString(R.string.selected_pdf),
+                size = info?.size ?: 0L
+            )
+        }
+    }
 
     val pdfPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()

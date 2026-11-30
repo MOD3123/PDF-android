@@ -237,6 +237,7 @@ fun PdfViewerScreen(
     var keepScreenOn by remember { mutableStateOf(viewerPrefs.keepScreenOn) }
     var pageByPage by remember { mutableStateOf(viewerPrefs.pageByPage) }
     var showOutline by remember { mutableStateOf(false) }
+    var showOpenInTool by remember { mutableStateOf(false) }
     var outlineEntries by remember(pdfUri) { mutableStateOf<List<OutlineEntry>?>(null) }
     var showSearchResults by remember { mutableStateOf(false) }
 
@@ -366,6 +367,16 @@ fun PdfViewerScreen(
             delay(800) // save once the user stops scrolling
             positionStore.save(key, index)
         }
+    }
+
+    if (showOpenInTool && pdfUri != null) {
+        OpenInToolSheet(
+            onSelect = { toolId ->
+                showOpenInTool = false
+                onNavigateToTool?.invoke(toolId, pdfUri, pdfName)
+            },
+            onDismiss = { showOpenInTool = false }
+        )
     }
 
     if (showOutline) {
@@ -969,6 +980,16 @@ fun PdfViewerScreen(
                                     }
                                     Divider()
                                     // Tools navigation
+                                    if (pdfUri != null) {
+                                        DropdownMenuItem(
+                                            text = { Text(stringResource(R.string.pdf_open_in_tool)) },
+                                            leadingIcon = { Icon(Icons.Default.Build, null) },
+                                            onClick = {
+                                                showMenu = false
+                                                showOpenInTool = true
+                                            }
+                                        )
+                                    }
                                     DropdownMenuItem(
                                         text = { Text(stringResource(R.string.pdf_compress_this)) },
                                         leadingIcon = { Icon(Icons.Default.Compress, null) },

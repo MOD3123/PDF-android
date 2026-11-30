@@ -53,7 +53,7 @@ fun SecurityScreen(
     val securityManager = remember { PdfSecurityManager() }
     
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var password by remember { mutableStateOf("") }
     var confirmPassword by remember { mutableStateOf("") }
     var showPassword by remember { mutableStateOf(false) }

@@ -54,7 +54,7 @@ fun RotateScreen(
     val pdfSplitter = remember { PdfSplitter() }
 
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var pageCount by remember { mutableStateOf(0) }
 
     // Per-page rotation mapping: page number (1-indexed) -> added degrees (0, 90, 180, 270)

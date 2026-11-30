@@ -55,7 +55,7 @@ fun UnlockScreen(
     val unlocker = remember { PdfUnlocker() }
 
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var password by remember { mutableStateOf("") }
     var passwordVisible by remember { mutableStateOf(false) }
     var isEncrypted by remember { mutableStateOf<Boolean?>(null) }

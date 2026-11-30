@@ -43,7 +43,7 @@ import sk.pdf.app.util.safeLaunch
 import java.util.Calendar
 
 /** Tool ids surfaced as one-tap shortcuts on the Home tab. */
-private val HOME_QUICK_TOOL_IDS = listOf("merge", "split", "compress", "extract_text")
+private val HOME_QUICK_TOOL_IDS = listOf("element_editor", "doc_to_pdf", "sign", "merge", "split")
 
 /** How many recent documents Home previews before pointing to the Files tab. */
 private const val HOME_RECENT_LIMIT = 3

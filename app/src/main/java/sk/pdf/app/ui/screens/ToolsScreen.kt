@@ -1108,6 +1108,14 @@ fun getAllTools(): List<ToolItem> = listOf(
         screen = Screen.Watermark
     ),
     ToolItem(
+        id = "fill_sign",
+        titleResId = R.string.tool_fill_sign,
+        descResId = R.string.desc_fill_sign,
+        icon = Icons.Default.EditNote,
+        section = ToolSection.QUICK_ACTIONS,
+        screen = Screen.FillSign
+    ),
+    ToolItem(
         id = "sign",
         titleResId = R.string.tool_sign_pdf,
         descResId = R.string.desc_sign,
@@ -1144,7 +1152,7 @@ fun getAllTools(): List<ToolItem> = listOf(
         titleResId = R.string.tool_redact,
         descResId = R.string.desc_redact,
         icon = Icons.Default.HideSource,
-        section = ToolSection.SECURITY,
+        section = ToolSection.QUICK_ACTIONS,
         screen = Screen.Redact
     ),
     ToolItem(
@@ -1262,5 +1270,29 @@ fun getAllTools(): List<ToolItem> = listOf(
         icon = Icons.Default.Info,
         section = ToolSection.VIEW_EXPORT,
         screen = Screen.Metadata
+    ),
+    ToolItem(
+        id = "batch",
+        titleResId = R.string.tool_batch,
+        descResId = R.string.desc_batch,
+        icon = Icons.Default.DynamicFeed,
+        section = ToolSection.ORGANIZE,
+        screen = Screen.Batch
+    ),
+    ToolItem(
+        id = "compare",
+        titleResId = R.string.tool_compare,
+        descResId = R.string.desc_compare,
+        icon = Icons.Default.Compare,
+        section = ToolSection.VIEW_EXPORT,
+        screen = Screen.Compare
+    ),
+    ToolItem(
+        id = "pdf_inspector",
+        titleResId = R.string.tool_pdf_inspector,
+        descResId = R.string.desc_pdf_inspector,
+        icon = Icons.Default.Search,
+        section = ToolSection.VIEW_EXPORT,
+        screen = Screen.PdfInspector
     )
 )

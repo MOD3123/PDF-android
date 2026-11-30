@@ -63,7 +63,7 @@ fun PdfToImageScreen(
     val imageConverter = remember { ImageConverter() }
     
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var imageFormat by remember { mutableStateOf(
         when (SettingsPreferences.getDefaultImageFormat(context)) {
             DefaultImageFormat.WEBP -> ImageFormat.WEBP

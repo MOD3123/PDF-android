@@ -11,4 +11,5 @@
     <string name="pdf_search_results_title">Search results (%1$d)</string>
     <string name="pdf_search_result_item">Page %1$d · match %2$d</string>
     <string name="cd_search_results_list">Show list of results</string>
+    <string name="pdf_open_in_tool">Open in tool…</string>
 </resources>

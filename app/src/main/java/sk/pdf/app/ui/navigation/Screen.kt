@@ -60,6 +60,10 @@ sealed class Screen(val route: String) {
     object Rotate : Screen("rotate")
     object Security : Screen("security")
     object Metadata : Screen("metadata")
+    object PdfInspector : Screen("pdf_inspector")
+    object FillSign : Screen("fill_sign")
+    object Compare : Screen("compare")
+    object Batch : Screen("batch")
     object PageNumber : Screen("page_number")
     object Organize : Screen("organize")
     object Reorder : Screen("reorder")
@@ -145,6 +149,10 @@ sealed class Screen(val route: String) {
                 "image_metadata" -> ImageTools
                 "page_numbers" -> PageNumber
                 "metadata" -> Metadata
+                "pdf_inspector" -> PdfInspector
+                "fill_sign" -> FillSign
+                "compare" -> Compare
+                "batch" -> Batch
                 "flatten" -> Flatten
                 "remove_js" -> RemoveJs
                 "js_view" -> JsView

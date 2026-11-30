@@ -45,7 +45,7 @@ fun ExtractTextScreen(
     val textExtractor = remember { TextExtractor() }
     
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var hasExtractableText by remember { mutableStateOf<Boolean?>(null) }
     var previewText by remember { mutableStateOf("") }
     var addPageBreaks by remember { mutableStateOf(true) }

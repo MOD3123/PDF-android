@@ -35,6 +35,7 @@ import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
@@ -171,6 +172,13 @@ fun RemoveJavaScriptScreen(
 ) {
     val context = LocalContext.current
     val state by viewModel.state.collectAsState()
+
+    LaunchedEffect(Unit) {
+        sk.pdf.app.util.PendingToolInput.take()?.let { (pUri, pName) ->
+            val name = pName ?: context.getString(R.string.selected_pdf)
+            viewModel.setSource(context, pUri, pName ?: "PDF")
+        }
+    }
 
     val pdfPicker = rememberLauncherForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
         uri?.let {

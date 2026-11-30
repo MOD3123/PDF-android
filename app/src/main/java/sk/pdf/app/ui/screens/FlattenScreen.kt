@@ -153,6 +153,13 @@ fun FlattenScreen(
     val state by viewModel.state.collectAsState()
     val scope = rememberCoroutineScope()
     
+    LaunchedEffect(Unit) {
+        sk.pdf.app.util.PendingToolInput.take()?.let { (pUri, pName) ->
+            val name = pName ?: context.getString(R.string.selected_pdf)
+            viewModel.setSourcePdf(pUri, name)
+        }
+    }
+
     val pdfPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->

@@ -56,7 +56,7 @@ fun MetadataScreen(
     val metadataManager = remember { PdfMetadataManager() }
     
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var metadata by remember { mutableStateOf<PdfMetadata?>(null) }
     var isLoading by remember { mutableStateOf(false) }
     var isEditing by remember { mutableStateOf(false) }

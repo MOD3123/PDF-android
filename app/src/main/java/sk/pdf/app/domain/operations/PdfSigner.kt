@@ -203,6 +203,62 @@ class PdfSigner(private val context: Context) {
     }
     
     /**
+     * Place a signature from "My signatures" (a [sk.pdf.app.domain.signature.StoredSignature]) on a
+     * page. It is rendered transparent at high resolution, so it stays sharp at any size.
+     */
+    suspend fun addStoredSignature(
+        inputUri: Uri,
+        outputUri: Uri,
+        signature: sk.pdf.app.domain.signature.StoredSignature,
+        placement: SignaturePlacement,
+        extras: SignatureExtras = SignatureExtras(),
+        progressCallback: (Int) -> Unit = {}
+    ): SignatureResult = withContext(Dispatchers.IO) {
+        var document: PDDocument? = null
+        var bitmap: Bitmap? = null
+        try {
+            progressCallback(0)
+            val inputStream = context.contentResolver.openInputStream(inputUri)
+                ?: return@withContext SignatureResult(
+                    success = false,
+                    errorMessage = AppStrings.get(R.string.err_cannot_open_source_pdf)
+                )
+            document = inputStream.use { PDDocument.load(it) }
+            progressCallback(25)
+
+            if (placement.pageIndex < 0 || placement.pageIndex >= document.numberOfPages) {
+                return@withContext SignatureResult(
+                    success = false,
+                    errorMessage = AppStrings.get(R.string.err_invalid_page_number)
+                )
+            }
+            bitmap = sk.pdf.app.domain.signature.SignatureStore.toBitmap(signature, 1400, null)
+            progressCallback(45)
+
+            val page = document.getPage(placement.pageIndex)
+            addSignatureToPage(document, page, bitmap, placement)
+            if (extras.addDate || extras.addName || extras.addInitials) {
+                addSignatureExtras(document, page, placement, extras)
+            }
+            progressCallback(75)
+
+            context.contentResolver.openOutputStream(outputUri)?.use { outputStream ->
+                document.save(outputStream)
+                outputStream.flush()
+            }
+            progressCallback(100)
+            SignatureResult(success = true)
+        } catch (e: IOException) {
+            SignatureResult(success = false, errorMessage = AppStrings.get(R.string.err_io_error, e.message))
+        } catch (e: Exception) {
+            SignatureResult(success = false, errorMessage = AppStrings.get(R.string.err_error, e.message))
+        } finally {
+            bitmap?.recycle()
+            document?.close()
+        }
+    }
+
+    /**
      * Add signature from a saved signature.
      */
     suspend fun addSignatureFromSaved(

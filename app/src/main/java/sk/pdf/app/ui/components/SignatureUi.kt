@@ -26,7 +26,13 @@ import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Add
+import androidx.compose.material.icons.filled.Check
 import androidx.compose.material.icons.filled.Delete
+import androidx.compose.material.icons.filled.Draw
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.toShape
+import sk.pdf.app.ui.theme.ExpressiveShapes
+import androidx.compose.material3.SegmentedButton
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.FilterChip
 import androidx.compose.material3.Icon
@@ -73,9 +79,12 @@ private val InkColors = listOf(
 private val InkWidthsDp = listOf(2f, 3.5f, 5.5f)
 
 /**
- * A pad to draw a signature on. Returns the strokes in pad pixels together with the pen width
- * (also pixels) and colour; SignatureStore.fromDrawing trims and stores them.
+ * A pad to draw a signature on. This is the only place signatures are drawn (Tools > My
+ * signatures); everything else just picks from what is saved. Returns the strokes in pad pixels
+ * together with the pen width (also pixels) and colour; SignatureStore.fromDrawing trims and
+ * stores them.
  */
+@OptIn(androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class)
 @Composable
 fun SignaturePadDialog(
     onDismiss: () -> Unit,
@@ -88,20 +97,27 @@ fun SignaturePadDialog(
     val density = LocalDensity.current
     val strokePx = with(density) { InkWidthsDp[widthIndex].dp.toPx() }
     val color = InkColors[colorIndex]
+    val guide = MaterialTheme.colorScheme.outlineVariant
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.signature_pad_title)) },
+        shape = ExpressiveShapes.Container,
+        title = {
+            Text(
+                stringResource(R.string.signature_pad_title),
+                style = MaterialTheme.typography.headlineSmallEmphasized
+            )
+        },
         text = {
-            Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+            Column(verticalArrangement = Arrangement.spacedBy(14.dp)) {
                 // The pad stays white: the ink ends up on white paper (or transparent).
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(190.dp)
-                        .clip(RoundedCornerShape(20.dp))
+                        .height(200.dp)
+                        .clip(MaterialTheme.shapes.extraLarge)
                         .background(Color.White)
-                        .border(1.dp, MaterialTheme.colorScheme.outlineVariant, RoundedCornerShape(20.dp))
+                        .border(1.5.dp, MaterialTheme.colorScheme.outlineVariant, MaterialTheme.shapes.extraLarge)
                         .pointerInput(Unit) {
                             detectDragGestures(
                                 onDragStart = { start ->
@@ -121,6 +137,12 @@ fun SignaturePadDialog(
                         },
                 ) {
                     Canvas(Modifier.fillMaxSize()) {
+                        // A signing line, so the signature has something to sit on.
+                        val y = size.height * 0.72f
+                        drawLine(
+                            guide, Offset(size.width * 0.06f, y), Offset(size.width * 0.94f, y),
+                            strokeWidth = 2f, cap = StrokeCap.Round,
+                        )
                         fun draw(points: List<Offset>) {
                             if (points.isEmpty()) return
                             val path = Path().apply {
@@ -147,7 +169,7 @@ fun SignaturePadDialog(
                     InkColors.forEachIndexed { i, c ->
                         Box(
                             Modifier
-                                .size(32.dp)
+                                .size(36.dp)
                                 .clip(CircleShape)
                                 .background(c)
                                 .border(
@@ -157,26 +179,34 @@ fun SignaturePadDialog(
                                     shape = CircleShape,
                                 )
                                 .clickable { colorIndex = i },
-                        )
+                            contentAlignment = Alignment.Center,
+                        ) {
+                            if (i == colorIndex) {
+                                Icon(Icons.Filled.Check, null, tint = Color.White, modifier = Modifier.size(18.dp))
+                            }
+                        }
                     }
-                    Spacer(Modifier.width(8.dp))
-                    listOf(
-                        R.string.signature_width_thin,
-                        R.string.signature_width_normal,
-                        R.string.signature_width_bold,
-                    ).forEachIndexed { i, label ->
-                        FilterChip(
+                }
+                val widthLabels = listOf(
+                    R.string.signature_width_thin,
+                    R.string.signature_width_normal,
+                    R.string.signature_width_bold,
+                )
+                androidx.compose.material3.SingleChoiceSegmentedButtonRow(Modifier.fillMaxWidth()) {
+                    widthLabels.forEachIndexed { i, label ->
+                        SegmentedButton(
                             selected = widthIndex == i,
                             onClick = { widthIndex = i },
-                            label = { Text(stringResource(label), maxLines = 1) },
-                        )
+                            shape = androidx.compose.material3.SegmentedButtonDefaults.itemShape(i, widthLabels.size),
+                        ) { Text(stringResource(label), maxLines = 1) }
                     }
                 }
             }
         },
         confirmButton = {
-            TextButton(
+            androidx.compose.material3.Button(
                 enabled = strokes.isNotEmpty(),
+                shapes = androidx.compose.material3.ButtonDefaults.shapes(),
                 onClick = {
                     val out = strokes.map { s -> s.map { SigPoint(it.x, it.y) } }
                     onDone(out, strokePx, color.toArgb())
@@ -185,10 +215,14 @@ fun SignaturePadDialog(
         },
         dismissButton = {
             Row {
-                TextButton(onClick = { strokes.clear(); current.clear() }) {
-                    Text(stringResource(R.string.action_clear))
-                }
-                TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
+                TextButton(
+                    onClick = { strokes.clear(); current.clear() },
+                    shapes = androidx.compose.material3.ButtonDefaults.shapes(),
+                ) { Text(stringResource(R.string.action_clear)) }
+                TextButton(
+                    onClick = onDismiss,
+                    shapes = androidx.compose.material3.ButtonDefaults.shapes(),
+                ) { Text(stringResource(R.string.action_cancel)) }
             }
         },
     )
@@ -211,9 +245,14 @@ fun SignatureThumbnail(sig: StoredSignature, modifier: Modifier = Modifier) {
 }
 
 /**
- * Saved signatures to pick from, with "new". A freshly drawn signature is saved in the app
- * first (so it is there next time) and then handed to onPick.
+ * Pick one of the signatures kept in "My signatures". Signatures are never drawn here: the
+ * sheet only chooses. "My signatures" opens the same screen as in Tools (as a full-screen
+ * overlay, so whatever is open underneath keeps its state) to draw, rename or delete them.
  */
+@OptIn(
+    androidx.compose.material3.ExperimentalMaterial3Api::class,
+    androidx.compose.material3.ExperimentalMaterial3ExpressiveApi::class,
+)
 @Composable
 fun SignaturePickerDialog(
     onPick: (StoredSignature) -> Unit,
@@ -221,82 +260,101 @@ fun SignaturePickerDialog(
 ) {
     val context = LocalContext.current
     var signatures by remember { mutableStateOf<List<StoredSignature>?>(null) }
-    var drawing by remember { mutableStateOf(false) }
     var refresh by remember { mutableStateOf(0) }
-    val defaultName = stringResource(R.string.signature_default_name)
+    var managing by remember { mutableStateOf(false) }
 
     LaunchedEffect(refresh) {
         signatures = withContext(Dispatchers.IO) { SignatureStore.list(context) }
     }
 
-    if (drawing) {
-        SignaturePadDialog(
-            onDismiss = { drawing = false },
-            onDone = { strokes, strokePx, argb ->
-                drawing = false
-                val sig = SignatureStore.fromDrawing(
-                    name = SignatureStore.nextName(context, defaultName),
-                    strokes = strokes, strokePx = strokePx, argb = argb,
-                )
-                if (sig != null) {
-                    SignatureStore.save(context, sig)
-                    onPick(sig)
-                }
-            },
-        )
-        return
+    if (managing) {
+        sk.pdf.app.ui.screens.SignaturesOverlay(onClose = { managing = false; refresh++ })
     }
 
-    AlertDialog(
-        onDismissRequest = onDismiss,
-        title = { Text(stringResource(R.string.signature_pick_title)) },
-        text = {
+    androidx.compose.material3.ModalBottomSheet(onDismissRequest = onDismiss) {
+        Column(Modifier.padding(horizontal = 20.dp).padding(bottom = 24.dp)) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(
+                    stringResource(R.string.signature_pick_title),
+                    style = MaterialTheme.typography.titleLargeEmphasized,
+                    modifier = Modifier.weight(1f),
+                )
+                TextButton(onClick = { managing = true }, shapes = androidx.compose.material3.ButtonDefaults.shapes()) {
+                    Icon(Icons.Filled.Draw, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(Modifier.width(6.dp))
+                    Text(stringResource(R.string.sig_manage))
+                }
+            }
+            Spacer(Modifier.height(8.dp))
             val list = signatures
             when {
-                list == null -> Box(Modifier.fillMaxWidth().height(80.dp), contentAlignment = Alignment.Center) {
-                    Text(stringResource(R.string.signature_loading))
+                list == null -> Box(Modifier.fillMaxWidth().height(96.dp), contentAlignment = Alignment.Center) {
+                    androidx.compose.material3.LoadingIndicator()
                 }
-                list.isEmpty() -> Text(stringResource(R.string.signature_none_yet))
+                list.isEmpty() -> Column(
+                    Modifier.fillMaxWidth().padding(vertical = 16.dp),
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                ) {
+                    Box(
+                        Modifier.size(72.dp).background(
+                            MaterialTheme.colorScheme.tertiaryContainer,
+                            androidx.compose.material3.MaterialShapes.Cookie9Sided.toShape(),
+                        ),
+                        contentAlignment = Alignment.Center,
+                    ) {
+                        Icon(
+                            Icons.Filled.Draw, null,
+                            tint = MaterialTheme.colorScheme.onTertiaryContainer,
+                            modifier = Modifier.size(32.dp),
+                        )
+                    }
+                    Text(stringResource(R.string.sig_pick_empty_title), style = MaterialTheme.typography.titleMedium)
+                    Text(
+                        stringResource(R.string.sig_pick_empty_text),
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        textAlign = androidx.compose.ui.text.style.TextAlign.Center,
+                    )
+                    androidx.compose.material3.Button(
+                        onClick = { managing = true },
+                        shapes = androidx.compose.material3.ButtonDefaults.shapes(),
+                    ) {
+                        Icon(Icons.Filled.Add, null, Modifier.size(18.dp))
+                        Spacer(Modifier.width(8.dp))
+                        Text(stringResource(R.string.signature_new))
+                    }
+                }
                 else -> LazyColumn(
-                    modifier = Modifier.fillMaxWidth().height(300.dp),
+                    modifier = Modifier.fillMaxWidth().heightIn(max = 420.dp),
                     verticalArrangement = Arrangement.spacedBy(10.dp),
                 ) {
                     items(list, key = { it.id }) { sig ->
-                        Row(
-                            Modifier
-                                .fillMaxWidth()
-                                .clip(RoundedCornerShape(16.dp))
-                                .clickable { onPick(sig) },
-                            verticalAlignment = Alignment.CenterVertically,
-                            horizontalArrangement = Arrangement.spacedBy(12.dp),
+                        androidx.compose.material3.Surface(
+                            onClick = { onPick(sig) },
+                            shape = MaterialTheme.shapes.largeIncreased,
+                            color = MaterialTheme.colorScheme.surfaceContainerHigh,
                         ) {
-                            SignatureThumbnail(sig, Modifier.width(150.dp).height(70.dp))
-                            Text(
-                                sig.name,
-                                modifier = Modifier.weight(1f),
-                                style = MaterialTheme.typography.bodyLarge,
-                                maxLines = 2,
-                            )
-                            IconButton(onClick = {
-                                SignatureStore.delete(context, sig.id)
-                                refresh++
-                            }) {
-                                Icon(Icons.Filled.Delete, contentDescription = stringResource(R.string.action_delete))
+                            Row(
+                                Modifier.fillMaxWidth().padding(10.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(14.dp),
+                            ) {
+                                SignatureThumbnail(sig, Modifier.width(150.dp).height(68.dp))
+                                Column(Modifier.weight(1f)) {
+                                    Text(sig.name, style = MaterialTheme.typography.titleSmall, maxLines = 2)
+                                    Text(
+                                        java.text.DateFormat.getDateInstance(java.text.DateFormat.MEDIUM)
+                                            .format(java.util.Date(sig.createdAt)),
+                                        style = MaterialTheme.typography.bodySmall,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                    )
+                                }
                             }
                         }
                     }
                 }
             }
-        },
-        confirmButton = {
-            TextButton(onClick = { drawing = true }) {
-                Icon(Icons.Filled.Add, contentDescription = null)
-                Spacer(Modifier.width(6.dp))
-                Text(stringResource(R.string.signature_new))
-            }
-        },
-        dismissButton = {
-            TextButton(onClick = onDismiss) { Text(stringResource(R.string.action_cancel)) }
-        },
-    )
+        }
+    }
 }

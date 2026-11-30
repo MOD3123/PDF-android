@@ -290,6 +290,13 @@ fun BookmarksScreen(
     var deleteConfirmId by remember { mutableStateOf<Long?>(null) }
     var showClearConfirm by remember { mutableStateOf(false) }
 
+    LaunchedEffect(Unit) {
+        sk.pdf.app.util.PendingToolInput.take()?.let { (pUri, pName) ->
+            val name = pName ?: context.getString(R.string.selected_pdf)
+            viewModel.load(context, pUri, name)
+        }
+    }
+
     val pdfPickerLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.OpenDocument()
     ) { uri ->

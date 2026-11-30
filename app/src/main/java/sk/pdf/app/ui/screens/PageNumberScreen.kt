@@ -65,7 +65,7 @@ fun PageNumberScreen(
     val pageNumberer = remember { PdfPageNumberer() }
 
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var position by remember { mutableStateOf(PageNumberPosition.BOTTOM_RIGHT) }
     var format by remember { mutableStateOf(PageNumberFormat.WITH_TOTAL) }
     var fontSize by remember { mutableStateOf(10f) }

@@ -209,7 +209,14 @@ private fun navigateToPdfTool(
         "compress" -> safeNavigate(navController, "compress?uri=$encodedUri&name=$encodedName")
         "watermark" -> safeNavigate(navController, "watermark?uri=$encodedUri&name=$encodedName")
         "element_editor" -> safeNavigate(navController, Screen.ElementEditorFile.createRoute(encodedUri, encodedName))
-        else -> {}
+        else -> {
+            // Any other tool from the viewer's "Open in tool" sheet: hand the file over and open
+            // the tool's normal screen, which picks it up on first composition.
+            if (tool in sk.pdf.app.util.PendingToolInput.SUPPORTED_IDS) {
+                sk.pdf.app.util.PendingToolInput.set(toolUri!!, toolName)
+                safeNavigate(navController, Screen.getRouteForToolId(tool))
+            }
+        }
     }
 }
 
@@ -804,6 +811,22 @@ fun AppNavigation(
                     SecurityScreen(onNavigateBack = { navController.popBackStack() })
                 }
 
+                composable(Screen.Batch.route) {
+                    BatchScreen(onNavigateBack = { navController.popBackStack() })
+                }
+
+                composable(Screen.Compare.route) {
+                    CompareScreen(onNavigateBack = { navController.popBackStack() })
+                }
+
+                composable(Screen.FillSign.route) {
+                    FillSignScreen(onNavigateBack = { navController.popBackStack() })
+                }
+
+                composable(Screen.PdfInspector.route) {
+                    InspectorScreen(onNavigateBack = { navController.popBackStack() })
+                }
+
                 composable(Screen.Metadata.route) {
                     MetadataScreen(onNavigateBack = { navController.popBackStack() })
                 }
@@ -928,9 +951,11 @@ fun AppNavigation(
                 }
 
                 composable(Screen.Redact.route) {
+                    val pendingUri = remember { sk.pdf.app.util.PendingToolInput.take()?.first }
                     sk.pdf.app.elementeditor.ui.ElementEditorScreen(
                         onNavigateBack = { navController.popBackStack() },
                         startTool = sk.pdf.app.elementeditor.ui.InkTool.REDACT,
+                        initialUri = pendingUri,
                     )
                 }
 

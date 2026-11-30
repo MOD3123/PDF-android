@@ -58,7 +58,7 @@ fun ExtractScreen(
     val pdfSplitter = remember { PdfSplitter() }
 
     // State
-    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(null) }
+    var selectedFile by remember { mutableStateOf<PdfFileInfo?>(sk.pdf.app.util.PendingToolInput.takeFileInfo(context)) }
     var pageCount by remember { mutableStateOf(0) }
     var selectedPages by remember { mutableStateOf<Set<Int>>(emptySet()) }
     var isProcessing by remember { mutableStateOf(false) }

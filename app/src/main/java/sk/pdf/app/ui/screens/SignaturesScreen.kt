@@ -158,6 +158,22 @@ fun SignaturesScreen(onNavigateBack: () -> Unit) {
                     horizontalArrangement = Arrangement.spacedBy(12.dp),
                     verticalArrangement = Arrangement.spacedBy(12.dp),
                 ) {
+                    item(key = "info", span = { androidx.compose.foundation.lazy.grid.GridItemSpan(maxLineSpan) }) {
+                        androidx.compose.material3.Surface(
+                            shape = sk.pdf.app.ui.theme.ExpressiveShapes.Container,
+                            color = MaterialTheme.colorScheme.tertiaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onTertiaryContainer,
+                        ) {
+                            Row(
+                                Modifier.fillMaxWidth().padding(16.dp),
+                                verticalAlignment = Alignment.CenterVertically,
+                                horizontalArrangement = Arrangement.spacedBy(12.dp),
+                            ) {
+                                Icon(Icons.Filled.Draw, contentDescription = null)
+                                Text(stringResource(R.string.sig_banner), style = MaterialTheme.typography.bodyMedium)
+                            }
+                        }
+                    }
                     items(list, key = { it.id }) { sig ->
                         SignatureCard(
                             sig = sig,
@@ -238,6 +254,25 @@ fun SignaturesScreen(onNavigateBack: () -> Unit) {
                 TextButton(onClick = { deleting = null }) { Text(stringResource(R.string.action_cancel)) }
             },
         )
+    }
+}
+
+/**
+ * The same screen as Tools > My signatures, shown full-screen on top of whatever is open (Sign,
+ * Fill & Sign, the editor), so signatures can be drawn or managed without leaving it.
+ */
+@Composable
+fun SignaturesOverlay(onClose: () -> Unit) {
+    androidx.compose.ui.window.Dialog(
+        onDismissRequest = onClose,
+        properties = androidx.compose.ui.window.DialogProperties(
+            usePlatformDefaultWidth = false,
+            decorFitsSystemWindows = false,
+        ),
+    ) {
+        androidx.compose.material3.Surface(Modifier.fillMaxSize()) {
+            SignaturesScreen(onNavigateBack = onClose)
+        }
     }
 }
 
